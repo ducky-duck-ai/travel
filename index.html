@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>어디로 떠날까? — 아시아 여행지 추천</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+
+  <!-- INTRO -->
+  <div id="screen-intro" class="screen active">
+    <div>
+      <div class="intro-badge">아시아 여행지 추천</div>
+      <h1 class="intro-title">나에게 딱 맞는<br><span>여행지</span>는?</h1>
+      <p class="intro-sub">5가지 질문으로<br>최적의 아시아 여행지를 찾아드려요.</p>
+    </div>
+    <div class="intro-illustration">✈️</div>
+    <div>
+      <div class="intro-meta">
+        <div class="intro-meta-item">
+          <span class="intro-meta-icon">🕐</span>
+          <span class="intro-meta-text">1분이면 OK</span>
+        </div>
+        <div class="intro-meta-item">
+          <span class="intro-meta-icon">🗺️</span>
+          <span class="intro-meta-text">30개 여행지</span>
+        </div>
+        <div class="intro-meta-item">
+          <span class="intro-meta-icon">🎯</span>
+          <span class="intro-meta-text">맞춤 추천</span>
+        </div>
+      </div>
+      <button class="btn-primary" onclick="startQuiz()">여행지 찾아보기</button>
+    </div>
+  </div>
+
+  <!-- Q1: 동행 -->
+  <div id="screen-q1" class="screen">
+    <div class="progress-wrap">
+      <div class="progress-bar"><div class="progress-fill" style="width:20%"></div></div>
+      <span class="progress-text">1 / 5</span>
+    </div>
+    <div class="q-label">COMPANION</div>
+    <h2 class="q-title">누구와 함께<br>떠나시나요?</h2>
+    <p class="q-desc">동행에 따라 최적의 여행지가 달라져요.</p>
+    <div class="options">
+      <button class="option-btn" onclick="selectOption(this,'companion','solo')">
+        <span class="option-icon">🧍</span>
+        <div class="option-text"><span class="option-main">혼자</span><span class="option-sub">자유롭게 나만의 여행</span></div>
+      </button>
+      <button class="option-btn" onclick="selectOption(this,'companion','couple')">
+        <span class="option-icon">💑</span>
+        <div class="option-text"><span class="option-main">커플</span><span class="option-sub">둘이서 떠나는 로맨틱 여행</span></div>
+      </button>
+      <button class="option-btn" onclick="selectOption(this,'companion','friends')">
+        <span class="option-icon">🙌</span>
+        <div class="option-text"><span class="option-main">친구 3인 이상</span><span class="option-sub">신나고 즐거운 단체 여행</span></div>
+      </button>
+      <button class="option-btn" onclick="selectOption(this,'companion','family_kids')">
+        <span class="option-icon">👨‍👩‍👧</span>
+        <div class="option-text"><span class="option-main">가족 (어린 자녀)</span><span class="option-sub">아이와 함께하는 안전한 여행</span></div>
+      </button>
+      <button class="option-btn" onclick="selectOption(this,'companion','family_senior')">
+        <span class="option-icon">👴</span>
+        <div class="option-text"><span class="option-main">가족 (어르신 포함, 50대+)</span><span class="option-sub">편안하고 여유로운 가족 여행</span></div>
+      </button>
+    </div>
+    <button class="btn-primary" id="btn-q1" disabled onclick="goTo('screen-q2')">다음</button>
+  </div>
+
+  <!-- Q2: 스타일 -->
+  <div id="screen-q2" class="screen">
+    <div class="progress-wrap">
+      <div class="progress-bar"><div class="progress-fill" style="width:40%"></div></div>
+      <span class="progress-text">2 / 5</span>
+    </div>
+    <div class="q-label">TRAVEL STYLE</div>
+    <h2 class="q-title">어떤 여행을<br>원하시나요?</h2>
+    <p class="q-desc">내가 즐기는 여행 방식을 선택해주세요.</p>
+    <div class="options">
+      <button class="option-btn" onclick="selectOption(this,'style','healing')">
+        <span class="option-icon">🌿</span>
+        <div class="option-text"><span class="option-main">힐링</span><span class="option-sub">자연 속에서 쉬고 충전하기</span></div>
+      </button>
+      <button class="option-btn" onclick="selectOption(this,'style','activity')">
+        <span class="option-icon">🏄</span>
+        <div class="option-text"><span class="option-main">액티비티</span><span class="option-sub">짜릿한 체험과 모험</span></div>
+      </button>
+      <button class="option-btn" onclick="selectOption(this,'style','culture')">
+        <span class="option-icon">🏛️</span>
+        <div class="option-text"><span class="option-main">문화 / 역사</span><span class="option-sub">유적지, 박물관, 로컬 문화 탐방</span></div>
+      </button>
+      <button class="option-btn" onclick="selectOption(this,'style','food_shopping')">
+        <span class="option-icon">🛍️</span>
+        <div class="option-text"><span class="option-main">맛집 / 쇼핑</span><span class="option-sub">먹고 사고 즐기는 여행</span></div>
+      </button>
+      <button class="option-btn" onclick="selectOption(this,'style','nature')">
+        <span class="option-icon">🏔️</span>
+        <div class="option-text"><span class="option-main">자연 경관</span><span class="option-sub">압도적인 자연 풍경 감상</span></div>
+      </button>
+    </div>
+    <button class="btn-primary" id="btn-q2" disabled onclick="goTo('screen-q3')">다음</button>
+  </div>
+
+  <!-- Q3: 기간 -->
+  <div id="screen-q3" class="screen">
+    <div class="progress-wrap">
+      <div class="progress-bar"><div class="progress-fill" style="width:60%"></div></div>
+      <span class="progress-text">3 / 5</span>
+    </div>
+    <div class="q-label">DURATION</div>
+    <h2 class="q-title">여행 기간이<br>어느 정도인가요?</h2>
+    <p class="q-desc">이동 시간과 여행지 특성이 달라져요.</p>
+    <div class="options">
+      <button class="option-btn" onclick="selectOption(this,'duration','1n2d')">
+        <span class="option-icon">🌙</span>
+        <div class="option-text"><span class="option-main">1박 2일</span><span class="option-sub">짧고 빠른 여행</span></div>
+      </button>
+      <button class="option-btn" onclick="selectOption(this,'duration','2n3d')">
+        <span class="option-icon">🌙🌙</span>
+        <div class="option-text"><span class="option-main">2 ~ 3박</span><span class="option-sub">주말 활용 여행</span></div>
+      </button>
+      <button class="option-btn" onclick="selectOption(this,'duration','4n7d')">
+        <span class="option-icon">📅</span>
+        <div class="option-text"><span class="option-main">4 ~ 7박</span><span class="option-sub">여유롭게 즐기는 여행</span></div>
+      </button>
+      <button class="option-btn" onclick="selectOption(this,'duration','long')">
+        <span class="option-icon">🗓️</span>
+        <div class="option-text"><span class="option-main">1주일 이상</span><span class="option-sub">깊이 있는 장기 여행</span></div>
+      </button>
+    </div>
+    <button class="btn-primary" id="btn-q3" disabled onclick="goTo('screen-q4')">다음</button>
+  </div>
+
+  <!-- Q4: 월 -->
+  <div id="screen-q4" class="screen">
+    <div class="progress-wrap">
+      <div class="progress-bar"><div class="progress-fill" style="width:80%"></div></div>
+      <span class="progress-text">4 / 5</span>
+    </div>
+    <div class="q-label">MONTH</div>
+    <h2 class="q-title">언제 떠날<br>예정인가요?</h2>
+    <p class="q-desc">계절과 기후에 맞는 여행지를 추천해드려요.</p>
+    <div class="month-grid">
+      <button class="month-btn" onclick="selectMonth(this,1)">1월</button>
+      <button class="month-btn" onclick="selectMonth(this,2)">2월</button>
+      <button class="month-btn" onclick="selectMonth(this,3)">3월</button>
+      <button class="month-btn" onclick="selectMonth(this,4)">4월</button>
+      <button class="month-btn" onclick="selectMonth(this,5)">5월</button>
+      <button class="month-btn" onclick="selectMonth(this,6)">6월</button>
+      <button class="month-btn" onclick="selectMonth(this,7)">7월</button>
+      <button class="month-btn" onclick="selectMonth(this,8)">8월</button>
+      <button class="month-btn" onclick="selectMonth(this,9)">9월</button>
+      <button class="month-btn" onclick="selectMonth(this,10)">10월</button>
+      <button class="month-btn" onclick="selectMonth(this,11)">11월</button>
+      <button class="month-btn" onclick="selectMonth(this,12)">12월</button>
+    </div>
+    <button class="btn-primary" id="btn-q4" disabled onclick="goTo('screen-q5')">다음</button>
+  </div>
+
+  <!-- Q5: 예산 -->
+  <div id="screen-q5" class="screen">
+    <div class="progress-wrap">
+      <div class="progress-bar"><div class="progress-fill" style="width:100%"></div></div>
+      <span class="progress-text">5 / 5</span>
+    </div>
+    <div class="q-label">BUDGET</div>
+    <h2 class="q-title">1인 예산은<br>어느 정도인가요?</h2>
+    <p class="q-desc">항공 + 숙박 포함 총 예산 기준이에요.</p>
+    <div class="options">
+      <button class="option-btn" onclick="selectOption(this,'budget','under30')">
+        <span class="option-icon">💵</span>
+        <div class="option-text"><span class="option-main">30만원 이하</span><span class="option-sub">알뜰하게 떠나는 여행</span></div>
+      </button>
+      <button class="option-btn" onclick="selectOption(this,'budget','30to80')">
+        <span class="option-icon">💴</span>
+        <div class="option-text"><span class="option-main">30 ~ 80만원</span><span class="option-sub">가성비 좋은 여행</span></div>
+      </button>
+      <button class="option-btn" onclick="selectOption(this,'budget','80to150')">
+        <span class="option-icon">💶</span>
+        <div class="option-text"><span class="option-main">80 ~ 150만원</span><span class="option-sub">편안한 중급 여행</span></div>
+      </button>
+      <button class="option-btn" onclick="selectOption(this,'budget','150to300')">
+        <span class="option-icon">💷</span>
+        <div class="option-text"><span class="option-main">150 ~ 300만원</span><span class="option-sub">여유롭고 풍족한 여행</span></div>
+      </button>
+      <button class="option-btn" onclick="selectOption(this,'budget','over300')">
+        <span class="option-icon">💎</span>
+        <div class="option-text"><span class="option-main">300만원 이상</span><span class="option-sub">프리미엄 럭셔리 여행</span></div>
+      </button>
+    </div>
+    <button class="btn-primary" id="btn-q5" disabled onclick="showResult()">여행지 추천받기 🎯</button>
+  </div>
+
+  <!-- RESULT -->
+  <div id="screen-result" class="screen">
+    <div class="result-header">
+      <div class="result-badge">✨ 맞춤 추천 완료</div>
+      <h2 class="result-title">이런 여행지<br>어떠세요?</h2>
+      <p class="result-sub">선택하신 조건에 꼭 맞는 여행지예요</p>
+    </div>
+    <div class="main-card">
+      <div class="main-card-label">🏆 BEST MATCH</div>
+      <span class="main-card-emoji" id="main-emoji"></span>
+      <div class="main-card-name" id="main-name"></div>
+      <div class="main-card-country" id="main-country"></div>
+      <div class="main-card-desc" id="main-desc"></div>
+      <div class="tag-row" id="main-tags"></div>
+    </div>
+    <p class="sub-section-label">비슷한 여행지도 확인해보세요</p>
+    <div class="sub-cards" id="sub-cards"></div>
+    <button class="btn-restart" onclick="restartQuiz()">🔄 다시 추천받기</button>
+  </div>
+
+</div>
+<script src="script.js"></script>
+</body>
+</html>
